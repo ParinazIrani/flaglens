@@ -3,14 +3,14 @@
   "displayName": "FlagLens",
   "description": "See and toggle Flagsmith feature flags inline in VS Code",
   "version": "0.0.1",
-  "publisher": "Parinaz Irani",
+  "publisher": "parinazirani",
   "engines": {
     "vscode": "^1.146.0"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/PARINAZIRANI/flaglens.git"
+    "url": "https://github.com/ParinazIrani/flaglens.git"
   },
   "categories": [
     "Other"
