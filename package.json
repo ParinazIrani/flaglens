@@ -1,0 +1,85 @@
+{
+  "name": "flaglens",
+  "displayName": "FlagLens",
+  "description": "See and toggle Flagsmith feature flags inline in VS Code",
+  "version": "0.0.1",
+  "publisher": "Parinaz Irani",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PARINAZIRANI/flaglens.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+  "viewsContainers": {
+    "activitybar": [
+      { "id": "flaglens", "title": "FlagLens", "icon": "resources/flag.svg" }
+    ]
+  },
+  "views": {
+    "flaglens": [
+      { "id": "flaglens.flagsView", "name": "Flags" }
+    ]
+  },
+  "viewsWelcome": [
+    {
+      "view": "flaglens.flagsView",
+      "contents": "No flags loaded yet.\n[Set up FlagLens](command:flaglens.setup)"
+    }
+  ],
+  "commands": [
+    { "command": "flaglens.setup", "title": "FlagLens: Setup" },
+    { "command": "flaglens.showFlags", "title": "FlagLens: Show Flags" },
+    { "command": "flaglens.refresh", "title": "FlagLens: Refresh", "icon": "$(refresh)" },
+    { "command": "flaglens.switchEnv", "title": "FlagLens: Switch Environment", "icon": "$(server-environment)" },
+    { "command": "flaglens.toggleFromTree", "title": "FlagLens: Toggle Flag", "icon": "$(arrow-swap)" }
+  ],
+  "menus": {
+    "view/title": [
+      { "command": "flaglens.refresh", "when": "view == flaglens.flagsView", "group": "navigation@1" }
+    ],
+    "view/item/context": [
+      { "command": "flaglens.toggleFromTree", "when": "view == flaglens.flagsView && viewItem == flag", "group": "inline" }
+    ],
+    "commandPalette": [
+      { "command": "flaglens.toggleFromTree", "when": "false" }
+    ]
+  },
+  "configuration": {
+    "title": "FlagLens",
+    "properties": {
+      "flaglens.apiUrl": { "type": "string", "default": "http://localhost:8000" },
+      "flaglens.envKey": { "type": "string", "default": "" }
+    }
+  }
+},
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

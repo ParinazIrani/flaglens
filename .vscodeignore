@@ -1,0 +1,9 @@
+.vscode/**
+src/**
+example/**
+docs/**
+node_modules/**
+**/*.ts
+**/*.map
+docker-compose.yml
+.gitignore
